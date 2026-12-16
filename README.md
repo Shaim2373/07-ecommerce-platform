@@ -1,36 +1,43 @@
 # Commerce Studio
 
-E-commerce storefront & order console
-
-A responsive storefront demo with product search, category filters, cart quantity controls, subtotal calculation and persistent cart.
+A small full-stack commerce catalogue demo built with Node.js and vanilla HTML/CSS/JavaScript.
 
 ## Features
-- Responsive single-page interface
-- Create and delete records
-- Search/filter records
-- Persistent browser storage using localStorage
-- Resettable sample data
-- Accessible labels and live status feedback
+- Responsive product-management dashboard
+- Product create, list, search, and delete operations
+- REST API with input validation and JSON file persistence
+- Health-check endpoint at `/api/health`
+- Safe text rendering for user-entered product fields
+- Automated Node.js tests and GitHub Actions CI
+
+## Requirements
+- Node.js 20 or later
+- npm
 
 ## Run locally
-No build step or dependencies are required.
-
-1. Clone this repository.
-2. Open `index.html` in a modern browser.
-
-For local development, you can also run a static server:
-
 ```bash
-python -m http.server 8000
+npm install
+npm test
+npm start
 ```
 
-Then visit http://localhost:8000.
+Open http://localhost:3000.
 
-## Scope and limitations
-This is a functional browser-side MVP. It does not include a hosted backend, multi-user synchronization, authentication, or payment processing. Sample data is fictional and stored only in the current browser.
+## API
+- `GET /api/health`
+- `GET /api/products?q=search-term`
+- `GET /api/products/:id`
+- `POST /api/products` with JSON: `{"name":"Notebook","category":"Stationery","price":4.5}`
+- `PATCH /api/products/:id`
+- `DELETE /api/products/:id`
+
+Records are stored in the local `data/` directory. This is a portfolio learning project, not a production payment or checkout platform. It does not process real payments or manage customer orders.
+
+## Security and deployment notes
+The demo has no authentication or authorization. Do not expose it publicly with sensitive data. Use a managed database, authentication, rate limiting, and deployment-specific security controls before production use.
 
 ## Tech
-HTML5 · CSS3 · Vanilla JavaScript
+Node.js · HTTP · HTML5 · CSS3 · Vanilla JavaScript · Node test runner
 
 ## License
 MIT
